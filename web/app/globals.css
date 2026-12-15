@@ -1,0 +1,52 @@
+:root {
+  --bg: #0a0c0d; --bg-2: #0c0f10; --panel: #14171a; --panel-2: #1c1f22; --dark-3: #26292d;
+  --ink: #f2f5f7; --ink-soft: #a8b3ba; --ink-muted: #6e7a82;
+  --line: rgba(255,255,255,.09); --line-strong: rgba(255,255,255,.18);
+  --blue: #0badd3; --blue-hover: #3fc6e6; --blue-deep: #7fdcf0; --red: #ff0000; --red-text: #ff6b6b;
+  --radius: 16px;
+  --font-display: "Saira", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-hover); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.edge { height: 2px; background: linear-gradient(90deg, rgba(11,173,211,0) 0%, #0badd3 22%, rgba(255,255,255,.92) 50%, #ff2b2b 78%, rgba(255,43,43,0) 100%); box-shadow: 0 0 14px rgba(11,173,211,.4); }
+header.site { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+header.site .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+header.site .brand img { width: 64px; height: auto; }
+header.site nav { display: flex; gap: 20px; align-items: center; font-size: 15px; }
+header.site nav a { color: var(--ink-soft); }
+.eyebrow { font-family: var(--font-mono); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .24em; color: var(--blue-deep); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.03em; }
+h2 { font-size: 32px; }
+.glow { color: var(--blue); text-shadow: 0 0 24px rgba(11,173,211,.45); }
+.lead { color: var(--ink-soft); font-size: 19px; line-height: 1.55; max-width: 640px; }
+.hero { padding: 72px 0 48px; display: grid; gap: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 600; font-size: 16px; border: 0; cursor: pointer; font-family: var(--font-body); }
+.btn.primary { background: var(--blue); color: #04181d; }
+.btn.primary:hover { background: var(--blue-hover); color: #04181d; transform: translateY(-1px); }
+.btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+section { padding: 40px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 10px; color: var(--ink); }
+a.card:hover { border-color: var(--blue); box-shadow: 0 0 14px rgba(11,173,211,.25); color: var(--ink); }
+.card .meta { color: var(--ink-muted); font-size: 14px; }
+.pill { display: inline-block; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--ink-soft); }
+.pill.live { border-color: var(--blue); color: var(--blue-deep); box-shadow: 0 0 14px rgba(11,173,211,.35); }
+.player { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; }
+.player audio { width: 100%; }
+.seg { border-top: 1px solid var(--line); padding: 20px 0; display: grid; gap: 8px; }
+.seg .block { font-family: var(--font-mono); color: var(--blue-deep); font-size: 13px; }
+.seg p { color: var(--ink-soft); line-height: 1.6; margin: 0; }
+.seg ul { margin: 0; padding-left: 18px; color: var(--ink-muted); font-size: 14px; line-height: 1.7; }
+.price { font-family: var(--font-display); font-size: 48px; font-weight: 700; }
+.price small { font-size: 18px; color: var(--ink-soft); font-weight: 600; }
+.clock img { width: 100%; max-width: 720px; display: block; margin: 0 auto; border-radius: var(--radius); }
+footer { color: var(--ink-muted); font-size: 14px; padding: 32px 0 48px; }
+.note { color: var(--ink-muted); font-size: 14px; }
