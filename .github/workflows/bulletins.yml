@@ -1,0 +1,58 @@
+name: Bulletins
+
+# Every 3 hours keeps the pilot inside the free tiers:
+#  - GitHub Actions: ~240 runs/month (free on a public repo, ~2,000 free minutes on a private one)
+#  - Vercel Blob Hobby: 4 uploads per run, ~960 of the 2,000 free uploads a month
+on:
+  schedule:
+    - cron: "55 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      station:
+        description: "One station id (blank = all)"
+        required: false
+
+concurrency:
+  group: bulletins
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Python packages (CPU-only torch keeps the install small)
+        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r pipeline/requirements.txt
+
+      - name: Cache Kokoro model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-v1
+
+      - name: Collect, write and voice
+        working-directory: pipeline
+        run: python run_hourly.py ${{ github.event.inputs.station }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Publish to Vercel Blob
+        working-directory: web
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm ci --no-audit --no-fund && node scripts/publish-blob.mjs

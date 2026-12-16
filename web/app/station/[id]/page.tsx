@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStation, getBulletin, hasAudio, fmtTime } from "@/lib/stations";
+import { getStation, getBulletin, fmtTime } from "@/lib/stations";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function StationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const s = getStation(id);
   if (!s) notFound();
-  const b = getBulletin(id);
-  const live = hasAudio(id);
+  const b = await getBulletin(id);
+  const live = Boolean(b?.audio_url);
 
   return (
     <>
@@ -21,7 +21,7 @@ export default async function StationPage({ params }: { params: Promise<{ id: st
       <div className="player">
         {live ? (
           <>
-            <audio controls preload="none" src={`/stations/${id}/latest.mp3`} />
+            <audio controls preload="none" src={b!.audio_url} />
             <div className="note">
               {b && `Latest bulletin, ${fmtTime(b.generated_at, s.lang)}`}
               {b?.duration_sec ? ` · ${Math.round(b.duration_sec / 60)} min` : ""}

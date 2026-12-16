@@ -10,6 +10,7 @@ export type Bulletin = {
   lang: string;
   generated_at: string;
   duration_sec?: number;
+  audio_url?: string;
   segments: Segment[];
 };
 export type Station = (typeof config.stations)[number];
@@ -21,18 +22,38 @@ export function getStation(id: string): Station | undefined {
   return stations.find((s) => s.id === id);
 }
 
-const pub = (...p: string[]) => path.join(process.cwd(), "public", ...p);
-
-export function getBulletin(id: string): Bulletin | null {
-  try {
-    return JSON.parse(fs.readFileSync(pub("stations", id, "latest.json"), "utf8"));
-  } catch {
-    return null;
+// In production the bulletins live in Vercel Blob (BLOB_INDEX_URL points at radio/index.json).
+// Locally, the pipeline writes them to public/stations/<id>/.
+async function loadIndex(): Promise<Record<string, Bulletin>> {
+  const url = process.env.BLOB_INDEX_URL;
+  if (url) {
+    try {
+      const res = await fetch(url, { next: { revalidate: 300 } });
+      if (res.ok) return (await res.json()).stations ?? {};
+    } catch {
+      /* fall through to local files */
+    }
   }
+  const out: Record<string, Bulletin> = {};
+  for (const s of stations) {
+    const dir = path.join(process.cwd(), "public", "stations", s.id);
+    try {
+      const b: Bulletin = JSON.parse(fs.readFileSync(path.join(dir, "latest.json"), "utf8"));
+      if (fs.existsSync(path.join(dir, "latest.mp3"))) b.audio_url = `/stations/${s.id}/latest.mp3`;
+      out[s.id] = b;
+    } catch {
+      /* no bulletin yet */
+    }
+  }
+  return out;
 }
 
-export function hasAudio(id: string): boolean {
-  return fs.existsSync(pub("stations", id, "latest.mp3"));
+export async function getBulletins() {
+  return loadIndex();
+}
+
+export async function getBulletin(id: string): Promise<Bulletin | null> {
+  return (await loadIndex())[id] ?? null;
 }
 
 export function fmtTime(iso: string, lang: string) {

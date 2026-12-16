@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { stations, sponsors, getBulletin, hasAudio, fmtTime } from "@/lib/stations";
+import { stations, sponsors, getBulletins, fmtTime } from "@/lib/stations";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
-export default function Home() {
+export default async function Home() {
+  const bulletins = await getBulletins();
   return (
     <>
       <section className="hero">
@@ -26,8 +27,8 @@ export default function Home() {
         <h2 style={{ margin: "8px 0 20px" }}>Pick Your Station.</h2>
         <div className="grid">
           {stations.map((s) => {
-            const b = getBulletin(s.id);
-            const live = hasAudio(s.id);
+            const b = bulletins[s.id];
+            const live = Boolean(b?.audio_url);
             return (
               <Link key={s.id} href={`/station/${s.id}`} className="card">
                 <div className="row" style={{ justifyContent: "space-between" }}>
