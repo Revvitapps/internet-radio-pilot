@@ -39,12 +39,30 @@ def first_sentence(text: str, max_chars: int = 220, sentences: int = 1) -> str:
     text = clean(text)
     if not text:
         return ""
-    s = " ".join(SENT_RE.split(text)[:sentences])
-    if len(s) > max_chars:
-        s = s[:max_chars].rsplit(" ", 1)[0].rstrip(",;:") + "."
-    if s and s[-1] not in ".!?":
+    parts = SENT_RE.split(text)[:sentences]
+    # Never read a sentence cut in half: drop extra sentences that run long,
+    # and skip the line entirely if even the first one is too long.
+    while parts and len(" ".join(parts)) > max_chars:
+        parts.pop()
+    s = " ".join(parts)
+    # Datelines alone ("Jerusalén.", "WASHINGTON (AP) -") are not a line worth reading.
+    if len(s) < 40:
+        return ""
+    if s[-1] not in ".!?":
         s += "."
     return s
+
+
+# Items that are not news for a newscast: lottery results, horoscopes, live blogs, deals.
+SKIP_RE = re.compile(
+    r"(loter[ií]a|mega millions|powerball|horóscopo|horoscope|\bsorteo|resultados .* en vivo|en vivo:|"
+    r"live updates|cupones|ofertas del d[ií]a)",
+    re.IGNORECASE,
+)
+
+
+def is_newsworthy(item) -> bool:
+    return not SKIP_RE.search(item.get("title", ""))
 
 
 def norm_title(t: str) -> str:

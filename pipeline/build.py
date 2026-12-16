@@ -9,7 +9,7 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from common import DATA, WEB_STATIONS, first_sentence, load_stations
+from common import DATA, WEB_STATIONS, first_sentence, is_newsworthy, load_stations
 
 T = {
     "es": {
@@ -59,7 +59,8 @@ def credit(it):
 def build_station(station, sponsors):
     t = T[station["lang"]]
     data = json.loads((DATA / f"{station['id']}.json").read_text())
-    home, imm = data["home"], data["immigration"]
+    home = [i for i in data["home"] if is_newsworthy(i)]
+    imm = [i for i in data["immigration"] if is_newsworthy(i)]
     now = datetime.now(ZoneInfo("America/Chicago"))
     date = t["date"].format(d=now.day, m=t["months"][now.month - 1])
 
