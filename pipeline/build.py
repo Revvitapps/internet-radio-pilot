@@ -1,10 +1,11 @@
 """Build: turn collected items into an hourly bulletin script for each station.
 
-No AI writing in this version: each story is its headline plus one short line,
-credited to its source on air and linked on the site. US government items
-(public domain) are read in fuller form.
+With ANTHROPIC_API_KEY set, write.py has Claude write original stories in our own
+words, merged across outlets and credited (see write.py for why). Without it, or if
+the writer fails, each story falls back to its headline plus one short credited line.
 """
 import json
+import os
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -56,31 +57,70 @@ def credit(it):
     return {"source": it["source"], "title": it["title"], "link": it["link"]}
 
 
+def ai_segments(t, station, data):
+    import write  # only needs the anthropic package when the key is set
+
+    script, items = write.write_station(station, data)
+
+    def creds(ids):
+        seen, out = set(), []
+        for i in ids:
+            if 0 <= i < len(items) and items[i]["_link"] not in seen:
+                seen.add(items[i]["_link"])
+                out.append({"source": items[i]["source"], "title": items[i]["title"], "link": items[i]["_link"]})
+        return out
+
+    top = [h.rstrip(". ") + "." for h in script.headlines[:3]]
+    lead_ids = [i for s in script.home[:3] for i in s.item_ids]
+    return top, [
+        {"block": ":03", "title": "Home news", "text": " ".join(
+            [t["home"].format(region=station["region"])] + [s.text for s in script.home]
+        ), "credits": creds([i for s in script.home for i in s.item_ids])},
+        {"block": ":09", "title": "Immigration desk", "text": " ".join(
+            [t["imm"]] + [s.text for s in script.immigration]
+        ), "credits": creds([i for s in script.immigration for i in s.item_ids])},
+    ], creds(lead_ids)
+
+
 def build_station(station, sponsors):
     t = T[station["lang"]]
     data = json.loads((DATA / f"{station['id']}.json").read_text())
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        try:
+            top, body, top_credits = ai_segments(t, station, data)
+            return finish(station, t, sponsors, data, top, top_credits, body, "ai")
+        except Exception as exc:  # the station still goes out in the headline format
+            print(f"   ! writer failed for {station['id']}, using headline format: {exc}")
     home = [i for i in data["home"] if is_newsworthy(i)]
     imm = [i for i in data["immigration"] if is_newsworthy(i)]
-    now = datetime.now(ZoneInfo("America/Chicago"))
-    date = t["date"].format(d=now.day, m=t["months"][now.month - 1])
-
     top3, rest = home[:3], home[3:8]
-    segs = [
-        {"block": ":00", "title": "Top of the hour", "text": " ".join([
-            t["open"].format(name=station["name"], date=date),
-            t["sponsor"].format(sponsors=t["and"].join(sponsors)),
-            t["headlines"],
-            *[it["title"].rstrip(".") + "." for it in top3],
-        ]), "credits": [credit(i) for i in top3]},
+    body = [
         {"block": ":03", "title": "Home news", "text": " ".join(
             [t["home"].format(region=station["region"])] + [say_item(t, i) for i in top3 + rest]
         ), "credits": [credit(i) for i in top3 + rest]},
         {"block": ":09", "title": "Immigration desk", "text": " ".join(
             [t["imm"]] + [say_item(t, i) for i in imm[:5]]
         ), "credits": [credit(i) for i in imm[:5]]},
+    ]
+    top = [it["title"].rstrip(".") + "." for it in top3]
+    return finish(station, t, sponsors, data, top, [credit(i) for i in top3], body, "headlines")
+
+
+def finish(station, t, sponsors, data, top, top_credits, body, mode):
+    now = datetime.now(ZoneInfo("America/Chicago"))
+    date = t["date"].format(d=now.day, m=t["months"][now.month - 1])
+    segs = [
+        {"block": ":00", "title": "Top of the hour", "text": " ".join([
+            t["open"].format(name=station["name"], date=date),
+            t["sponsor"].format(sponsors=t["and"].join(sponsors)),
+            t["headlines"],
+            *top,
+        ]), "credits": top_credits},
+        *body,
         {"block": ":57", "title": "Wrap-up", "text": t["close"].format(name=station["name"]), "credits": []},
     ]
     bulletin = {
+        "mode": mode,
         "station": station["id"],
         "name": station["name"],
         "lang": station["lang"],

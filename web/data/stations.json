@@ -1,5 +1,8 @@
 {
-  "sponsors": ["Revvit", "Jason's business"],
+  "sponsors": [
+    "Revvit",
+    "Jason's business"
+  ],
   "stations": [
     {
       "id": "mexico",
@@ -9,13 +12,38 @@
       "kokoro_lang": "e",
       "voice": "ef_dora",
       "home_feeds": [
-        {"name": "Sin Embargo", "url": "https://www.sinembargo.mx/feed"},
-        {"name": "La Jornada", "url": "https://www.jornada.com.mx/rss/edicion.xml"}
+        {
+          "name": "Sin Embargo",
+          "url": "https://www.sinembargo.mx/feed"
+        },
+        {
+          "name": "La Jornada",
+          "url": "https://www.jornada.com.mx/rss/edicion.xml"
+        },
+        {
+          "name": "Voz de América",
+          "url": "https://www.vozdeamerica.com/api/zyi-qol-vomx-tpetgroi",
+          "public_domain": true
+        }
       ],
       "immigration_feeds": [
-        {"name": "El Diario NY", "url": "https://eldiariony.com/feed/"},
-        {"name": "La Opinión", "url": "https://laopinion.com/feed/"},
-        {"name": "Documented en Español", "url": "https://documentedny.com/category/espanol/feed/"}
+        {
+          "name": "El Diario NY",
+          "url": "https://eldiariony.com/feed/"
+        },
+        {
+          "name": "La Opinión",
+          "url": "https://laopinion.com/feed/"
+        },
+        {
+          "name": "Documented en Español",
+          "url": "https://documentedny.com/category/espanol/feed/"
+        },
+        {
+          "name": "Voz de América",
+          "url": "https://www.vozdeamerica.com/api/ztjrqql-vomx-tpek_iqq",
+          "public_domain": true
+        }
       ]
     },
     {
@@ -26,13 +54,38 @@
       "kokoro_lang": "e",
       "voice": "em_alex",
       "home_feeds": [
-        {"name": "Prensa Libre", "url": "https://www.prensalibre.com/feed/"},
-        {"name": "Proceso Digital", "url": "https://proceso.hn/feed/"},
-        {"name": "Confidencial", "url": "https://confidencial.digital/feed/"}
+        {
+          "name": "Prensa Libre",
+          "url": "https://www.prensalibre.com/feed/"
+        },
+        {
+          "name": "Proceso Digital",
+          "url": "https://proceso.hn/feed/"
+        },
+        {
+          "name": "Confidencial",
+          "url": "https://confidencial.digital/feed/"
+        },
+        {
+          "name": "Voz de América",
+          "url": "https://www.vozdeamerica.com/api/zbiuqil-vomx-tpeqjgqp",
+          "public_domain": true
+        }
       ],
       "immigration_feeds": [
-        {"name": "El Diario NY", "url": "https://eldiariony.com/feed/"},
-        {"name": "La Opinión", "url": "https://laopinion.com/feed/"}
+        {
+          "name": "El Diario NY",
+          "url": "https://eldiariony.com/feed/"
+        },
+        {
+          "name": "La Opinión",
+          "url": "https://laopinion.com/feed/"
+        },
+        {
+          "name": "Voz de América",
+          "url": "https://www.vozdeamerica.com/api/ztjrqql-vomx-tpek_iqq",
+          "public_domain": true
+        }
       ]
     },
     {
@@ -43,13 +96,31 @@
       "kokoro_lang": "a",
       "voice": "af_heart",
       "home_feeds": [
-        {"name": "Border Report", "url": "https://www.borderreport.com/feed/"},
-        {"name": "Latino News Network", "url": "https://latinonewsnetwork.com/feed/"},
-        {"name": "Documented", "url": "https://documentedny.com/feed/"}
+        {
+          "name": "Border Report",
+          "url": "https://www.borderreport.com/feed/"
+        },
+        {
+          "name": "Latino News Network",
+          "url": "https://latinonewsnetwork.com/feed/"
+        },
+        {
+          "name": "Documented",
+          "url": "https://documentedny.com/feed/"
+        }
       ],
       "immigration_feeds": [
-        {"name": "USCIS", "url": "https://feeds.feedburner.com/uscis/nBZe", "public_domain": true},
-        {"name": "Federal Register", "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=u-s-citizenship-and-immigration-services&order=newest", "type": "federal_register", "public_domain": true}
+        {
+          "name": "USCIS",
+          "url": "https://feeds.feedburner.com/uscis/nBZe",
+          "public_domain": true
+        },
+        {
+          "name": "Federal Register",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=u-s-citizenship-and-immigration-services&order=newest",
+          "type": "federal_register",
+          "public_domain": true
+        }
       ]
     }
   ]

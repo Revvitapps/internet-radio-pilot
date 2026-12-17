@@ -3,3 +3,5 @@ requests>=2.31
 kokoro>=0.9
 soundfile>=0.12
 numpy>=1.26
+anthropic>=2.22
+pydantic>=2

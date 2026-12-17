@@ -7,6 +7,7 @@ Hourly news bulletins from home for immigrant families in the US, in their own l
 ```
 feeds ──► pipeline/collect.py ──► data/<station>.json        (every hour, last 48 h, de-duplicated)
             pipeline/build.py   ──► web/public/stations/<id>/latest.json   (script + sources)
+              └ pipeline/write.py  (Claude writes original stories when ANTHROPIC_API_KEY is set)
             pipeline/voice.py   ──► web/public/stations/<id>/latest.mp3    (Kokoro voice, 64 kbps)
 web/ (Next.js) ──► station pages with player, credited sources, $1.99 Stripe checkout
 ```
@@ -14,8 +15,10 @@ web/ (Next.js) ──► station pages with player, credited sources, $1.99 Stri
 Stations and their feeds live in `web/data/stations.json`. Launch stations: México, Centroamérica, US Immigration Desk.
 
 ### Content rules (built in)
-- Non-government stories are read as **headline + one short line**, credited on air ("Según Prensa Libre…") and linked on the station page. Never full articles.
-- US government sources (USCIS, Federal Register) are public domain and are read in fuller form.
+- Reading an outlet's article aloud is republishing it; the facts are free to use. So with `ANTHROPIC_API_KEY` set, Claude writes **original stories in our own words** from the collected headlines and summaries, merges the same event across outlets, uses only facts in the items, and credits every outlet on air ("Según Prensa Libre y Confidencial…"). Every source is linked on the station page.
+- Without the key (or if the writer fails), stories fall back to **headline + one short credited line**.
+- US government sources (VOA, USCIS, Federal Register) are public domain and may be followed closely.
+- Writer model: `REVVIT_WRITER_MODEL` (default `claude-opus-5-5`), effort `REVVIT_WRITER_EFFORT` (default `medium`). In GitHub Actions, set the repo variable `REVVIT_WRITER_MODEL` to change it.
 
 ## Run the pipeline
 

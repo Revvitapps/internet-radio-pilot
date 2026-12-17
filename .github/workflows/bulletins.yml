@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -43,6 +43,11 @@ jobs:
 
       - name: Collect, write and voice
         working-directory: pipeline
+        env:
+          # Optional: with this secret set, Claude writes original stories (write.py).
+          # Without it, bulletins use the headline-plus-one-line format.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REVVIT_WRITER_MODEL: ${{ vars.REVVIT_WRITER_MODEL || 'claude-opus-5-5' }}
         run: python run_hourly.py ${{ github.event.inputs.station }}
 
       - uses: actions/setup-node@v4
