@@ -18,7 +18,7 @@ Stations and their feeds live in `web/data/stations.json`. Launch stations: Méx
 - Reading an outlet's article aloud is republishing it; the facts are free to use. So with `ANTHROPIC_API_KEY` set, Claude writes **original stories in our own words** from the collected headlines and summaries, merges the same event across outlets, uses only facts in the items, and credits every outlet on air ("Según Prensa Libre y Confidencial…"). Every source is linked on the station page.
 - Without the key (or if the writer fails), stories fall back to **headline + one short credited line**.
 - US government sources (VOA, USCIS, Federal Register) are public domain and may be followed closely.
-- Writer model: `REVVIT_WRITER_MODEL` (default `claude-opus-5-5`), effort `REVVIT_WRITER_EFFORT` (default `medium`). In GitHub Actions, set the repo variable `REVVIT_WRITER_MODEL` to change it.
+- Writer model: `REVVIT_WRITER_MODEL` (default `claude-haiku-5-5`, chosen for the pilot's cost), effort `REVVIT_WRITER_EFFORT` (default `medium`). In GitHub Actions, set the repo variable `REVVIT_WRITER_MODEL` to change it.
 
 ## Run the pipeline
 

@@ -15,7 +15,7 @@ from pydantic import BaseModel
 
 from common import is_newsworthy
 
-MODEL = os.environ.get("REVVIT_WRITER_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("REVVIT_WRITER_MODEL") or "claude-haiku-5-5"
 EFFORT = os.environ.get("REVVIT_WRITER_EFFORT", "medium")
 MAX_HOME, MAX_IMM = 45, 25  # newest items sent per bucket
 
@@ -86,11 +86,13 @@ def write_station(station, data, home_n=12, imm_n=6):
         raise ValueError("no items collected")
     visible = [{k: v for k, v in it.items() if k != "_link"} for it in items]
     client = anthropic.Anthropic()
+    # Server-side refusal fallbacks exist for Opus/Sonnet/Fable, not Haiku 5.5;
+    # on a Haiku refusal build.py uses the headline format for that run.
+    extra = {} if "haiku" in MODEL else {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
     resp = client.beta.messages.parse(
         model=MODEL,
         max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
+        **extra,
         output_config={"effort": EFFORT},
         system=SYSTEM,
         messages=[{"role": "user", "content": BRIEF.format(
