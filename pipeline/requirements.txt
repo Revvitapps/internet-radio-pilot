@@ -1,7 +1,10 @@
+# Pinned: torch 2.16 removed torch.jit.script, which Kokoro's Spanish voice stack needs.
 feedparser>=6.0
 requests>=2.31
-kokoro>=0.9
+torch==2.15.0
+kokoro==0.9.4
+misaki==0.9.4
 soundfile>=0.12
-numpy>=1.26
+numpy>=1.26,<2.6
 anthropic>=2.22
 pydantic>=2
