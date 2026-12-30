@@ -14,27 +14,25 @@ from common import DATA, WEB_STATIONS, first_sentence, is_newsworthy, load_stati
 
 T = {
     "es": {
-        "open": "Estás escuchando {name}. Noticias de casa, cada hora, en tu idioma. {date}.",
-        "sponsor": "Estas noticias son presentadas por {sponsors}.",
-        "headlines": "Los titulares de esta hora.",
-        "home": "Las noticias de {region}.",
-        "imm": "Ahora, la mesa de inmigración.",
+        "open": "Hola, qué gusto tenerle con nosotros. Está escuchando {name}, las noticias de casa, en su idioma, esté donde esté aquí en Estados Unidos. Hoy es {date}. Acomódese, que tenemos mucho que contarle.",
+        "headlines": "Primero, lo más importante de esta hora.",
+        "home": "Bueno, vámonos para casa. Esto es lo que está pasando en {region}.",
+        "imm": "Y ahora, algo que nos toca de cerca a todos los que vivimos aquí: la mesa de inmigración.",
         "item": "{title}. Según {source}: {line}",
         "item_short": "{title}, informa {source}.",
-        "close": "Esto fue {name}. Volvemos con más noticias en la próxima hora. Encuentra cada fuente en nuestra página.",
+        "close": "Y hasta aquí llegamos por ahora. Gracias por acompañarnos en {name}. Si alguna de estas noticias le tocó el corazón, compártala con su familia; todas las fuentes están en nuestra página. Cuídese mucho, y nos escuchamos en la próxima hora.",
         "and": " y ",
         "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
         "date": "{d} de {m}",
     },
     "en": {
-        "open": "You're listening to {name}. News from home, every hour, in your language. {date}.",
-        "sponsor": "This news is presented by {sponsors}.",
-        "headlines": "Here are this hour's headlines.",
-        "home": "The latest from the {region}.",
-        "imm": "Now, the immigration desk.",
+        "open": "Hey, welcome in. You're listening to {name}, news from home in your language, wherever you are in the States. It's {date}. Grab a coffee, we've got a lot to catch you up on.",
+        "headlines": "First, the stories you need to know this hour.",
+        "home": "Alright, here's what's happening in the {region}.",
+        "imm": "And now, the news that hits closest to home for so many of us here: the immigration desk.",
         "item": "{title}. {source} reports: {line}",
         "item_short": "{title}, from {source}.",
-        "close": "That's {name}. More news at the top of the next hour. Every source is linked on our site.",
+        "close": "And that's where we'll leave it for now. Thanks for spending a few minutes with us on {name}. If something you heard today matters to someone you love, pass it on; every source is linked on our site. Take care of yourself, and we'll talk again next hour.",
         "and": " and ",
         "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         "date": "{m} {d}",
@@ -109,13 +107,14 @@ def build_station(station, sponsors):
 def finish(station, t, sponsors, data, top, top_credits, body, mode):
     now = datetime.now(ZoneInfo("America/Chicago"))
     date = t["date"].format(d=now.day, m=t["months"][now.month - 1])
+    # sponsors = {"short": shown on the site, "spot": the spoken sponsor read}
+    spot = sponsors["spot"]
+    shown = spot.replace("Revvit dot I O", "Revvit.io").replace("Revvit punto I O", "Revvit.io").replace("Goodman F L", "Goodman FL")
     segs = [
-        {"block": ":00", "title": "Top of the hour", "text": " ".join([
-            t["open"].format(name=station["name"], date=date),
-            t["sponsor"].format(sponsors=t["and"].join(sponsors)),
-            t["headlines"],
-            *top,
-        ]), "credits": top_credits},
+        {"block": ":00", "title": "Top of the hour",
+         "text": " ".join([t["open"].format(name=station["name"], date=date), t["headlines"], *top]),
+         "credits": top_credits},
+        {"block": ":02", "title": "From our sponsors", "text": shown, "speak": spot, "credits": []},
         *body,
         {"block": ":57", "title": "Wrap-up", "text": t["close"].format(name=station["name"]), "credits": []},
     ]
@@ -139,7 +138,7 @@ def main(only=None):
     for st in cfg["stations"]:
         if only and st["id"] != only:
             continue
-        b = build_station(st, cfg["sponsors"])
+        b = build_station(st, cfg["sponsor_line"][st["lang"]])
         words = sum(len(s["text"].split()) for s in b["segments"])
         print(f"{st['id']}: {words} words, about {words / 150:.1f} minutes")
 

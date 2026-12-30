@@ -17,6 +17,7 @@ export type Station = (typeof config.stations)[number];
 
 export const stations: Station[] = config.stations;
 export const sponsors: string[] = config.sponsors;
+export const sponsorLine: string = config.sponsor_line.en.short;
 
 export function getStation(id: string): Station | undefined {
   return stations.find((s) => s.id === id);

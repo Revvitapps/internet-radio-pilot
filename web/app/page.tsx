@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { stations, sponsors, getBulletins, fmtTime } from "@/lib/stations";
+import { stations, sponsorLine, getBulletins, fmtTime } from "@/lib/stations";
 
 export const revalidate = 300;
 
@@ -55,7 +55,7 @@ export default async function Home() {
 
       <section>
         <div className="eyebrow">Founding sponsors</div>
-        <p className="lead">Revvit Radio is presented by {sponsors.join(" and ")}.</p>
+        <p className="lead">{sponsorLine}</p>
       </section>
     </>
   );

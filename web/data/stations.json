@@ -1,7 +1,7 @@
 {
   "sponsors": [
-    "Revvit",
-    "Jason's business"
+    "Revvit.io",
+    "Goodman FL"
   ],
   "stations": [
     {
@@ -123,5 +123,15 @@
         }
       ]
     }
-  ]
+  ],
+  "sponsor_line": {
+    "en": {
+      "short": "Brought to you by Revvit.io and Goodman FL.",
+      "spot": "You know that idea you keep coming back to? The one you talk about at the kitchen table, after the kids are asleep and the house finally goes quiet. Maybe it's a food truck. Maybe it's a cleaning company with your family's name on the door. You didn't come this far to leave it at the table. This news is brought to you by Revvit dot I O and Goodman F L, where business ideas come to life, where your worries get a real conversation, and where growth is something we work on together. Bring us the idea. Bring us the worries too. Revvit dot I O, and Goodman F L. Now, let's get back to the news from home."
+    },
+    "es": {
+      "short": "Presentado por Revvit.io y Goodman FL.",
+      "spot": "¿Sabe esa idea que no se le quita de la cabeza? Esa de la que habla en la mesa de la cocina, cuando los niños ya se durmieron y por fin la casa está en silencio. Tal vez es un puesto de comida. Tal vez es una compañía de limpieza con el apellido de su familia en la puerta. Usted no llegó hasta aquí para dejarla en la mesa. Estas noticias llegan a usted gracias a Revvit punto I O y Goodman F L, donde las ideas de negocio cobran vida, donde sus preocupaciones se conversan de verdad y donde el crecimiento se trabaja juntos. Tráiganos la idea. Y tráiganos también las preocupaciones. Revvit punto I O, y Goodman F L. Ahora sí, volvamos a las noticias de casa."
+    }
+  }
 }

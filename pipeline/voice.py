@@ -36,7 +36,7 @@ def voice_station(station):
     gap = np.zeros(int(SR * 0.6), dtype=np.float32)
     parts = []
     for seg in bulletin["segments"]:
-        parts += [speak(seg["text"], station["kokoro_lang"], station["voice"]), gap]
+        parts += [speak(seg.get("speak", seg["text"]), station["kokoro_lang"], station["voice"]), gap]
     audio = np.concatenate(parts)
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / "bulletin.wav"
