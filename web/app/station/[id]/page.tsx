@@ -31,7 +31,7 @@ export default async function StationPage({ params }: { params: Promise<{ id: st
           <div className="note">The first bulletin for this station is being produced. Check back at the top of the hour.</div>
         )}
         <div className="row">
-          <Link href="/subscribe" className="btn secondary">Get every station for $1.99 a month</Link>
+          <Link href="/#stations" className="btn secondary">More free stations</Link>
         </div>
       </div>
 

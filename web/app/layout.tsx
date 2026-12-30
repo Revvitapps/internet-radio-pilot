@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: "Revvit Radio · News from home, every hour",
-  description: "Hourly news bulletins from home for immigrant families in the US, in your language. $1.99 a month.",
+  description: "Hourly news bulletins from home for immigrant families in the US, in your language. Free to listen.",
 };
 export const viewport: Viewport = { themeColor: "#0A0C0D" };
 
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav>
               <Link href="/#stations">Stations</Link>
               <Link href="/#hour">The hour</Link>
-              <Link href="/subscribe" className="btn primary" style={{ height: 40 }}>$1.99/mo</Link>
+              <Link href="/#stations" className="btn primary" style={{ height: 40 }}>Listen free</Link>
             </nav>
           </header>
         </div>

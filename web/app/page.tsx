@@ -14,11 +14,11 @@ export default async function Home() {
         </h1>
         <p className="lead">
           A fresh bulletin every hour from your home country, plus the US immigration news that affects your family,
-          read in your language.
+          read in your language. Free to listen, always.
         </p>
         <div className="row">
           <Link href="#stations" className="btn primary">Listen now</Link>
-          <Link href="/subscribe" className="btn secondary">Subscribe for $1.99 a month</Link>
+          <span className="pill">Free. No sign-up.</span>
         </div>
       </section>
 

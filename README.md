@@ -1,6 +1,6 @@
 # Revvit Radio (test site)
 
-Hourly news bulletins from home for immigrant families in the US, in their own language. $1.99/month.
+Hourly news bulletins from home for immigrant families in the US, in their own language. Free to listen; paid for by sponsors.
 
 ## How it works
 
@@ -9,7 +9,7 @@ feeds ──► pipeline/collect.py ──► data/<station>.json        (every 
             pipeline/build.py   ──► web/public/stations/<id>/latest.json   (script + sources)
               └ pipeline/write.py  (Claude writes original stories when ANTHROPIC_API_KEY is set)
             pipeline/voice.py   ──► web/public/stations/<id>/latest.mp3    (Kokoro voice, 64 kbps)
-web/ (Next.js) ──► station pages with player, credited sources, $1.99 Stripe checkout
+web/ (Next.js) ──► station pages with player, credited sources (free, no sign-up)
 ```
 
 Stations and their feeds live in `web/data/stations.json`. Launch stations: México, Centroamérica, US Immigration Desk.
@@ -41,9 +41,7 @@ npm run dev     # http://localhost:3000
 ### Environment variables (site)
 | Name | What |
 |---|---|
-| `STRIPE_SECRET_KEY` | Stripe secret key (test mode first) |
-| `STRIPE_PRICE_MONTHLY` | Price id for $1.99/month |
-| `STRIPE_PRICE_YEARLY` | Price id for $19.99/year |
+| `BLOB_INDEX_URL` | Public URL of radio/index.json in the Blob store |
 | `SITE_URL` | e.g. https://radio.revvit.io |
 
 ## $0 pilot setup (Vercel Hobby + GitHub Actions + Vercel Blob)
@@ -58,6 +56,7 @@ npm run dev     # http://localhost:3000
 Free-tier headroom on this schedule (every 3 hours, 3 stations): ~960 of 2,000 Blob uploads, ~12 MB stored of 1 GB, 10 GB of listening a month (~2,500 plays of a 4-minute bulletin). Hobby blocks Blob for 30 days if a limit is passed, so don't go hourly on Hobby without moving audio to Cloudflare R2.
 
 ## Next steps
-- Move audio to Cloudflare R2 and sign links for members.
-- Member sign-in and paywall on full bulletins (free 2-minute headlines stay open).
+- Move audio to Cloudflare R2 before going hourly (free egress).
+- Sponsor and ad slots (the hour clock has 60-second breaks at :20, :30, :40 and :50).
+- Vercel Pro before running paid ads: Hobby is non-commercial.
 - Full 60-minute hour clock (see `web/public/brand/hour-clock.png`).
